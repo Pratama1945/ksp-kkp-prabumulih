@@ -10,4 +10,7 @@
 const LINK='https://script.google.com/macros/s/AKfycbzjnCARwGDW7txrFlbxxG3tIG1T9Xmc2I0VIKxLFpKjoEavmOf3ucxV3NOeYBG9f3mqBQ/exec';
 document.getElementById('app').src=LINK;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let tawaran=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();tawaran=e;});
+addEventListener('message',e=>{if(e.data!=='instal-ksp'||!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!tawaran)return;tawaran.prompt();tawaran=null;});
 </script></body></html>
